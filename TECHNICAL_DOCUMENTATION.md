@@ -10,6 +10,7 @@ This document details the technical changes, improvements, and fixes implemented
 4. [Deployment Configuration](#deployment-configuration)
 5. [Performance Optimizations](#performance-optimizations)
 6. [Environment Variables](#environment-variables)
+7. [Security & Dependency Updates](#security--dependency-updates)
 
 ## Authentication System
 
@@ -115,10 +116,11 @@ This document details the technical changes, improvements, and fixes implemented
    - Optimized asset loading
    - Implemented caching strategies
 
-2. **Current Bundle Sizes**
-   - Main bundle: 518.13 kB (gzipped: 151.50 kB)
-   - Vendor bundle: 161.15 kB (gzipped: 52.39 kB)
-   - CSS bundle: 82.05 kB (gzipped: 13.44 kB)
+2. **Current Bundle Sizes** (Vite 7 production build, 2026-05-13)
+   - Main bundle: 644.63 kB (gzipped: 177.62 kB)
+   - Vendor bundle: 161.34 kB (gzipped: 52.73 kB)
+   - UI chunks (core/feedback/overlay/layout): 152.34 kB combined (gzipped: 52.71 kB)
+   - CSS bundle: 82.09 kB (gzipped: 13.47 kB)
 
 3. **Lighthouse Scores**
    - Performance: 84/100
@@ -149,6 +151,70 @@ VITE_BUILD_VERSION=0.0.0
 # Netlify Configuration
 NETLIFY_AUTH_TOKEN=nfp_9D599w6dhNMpbung9zzW8n63cq9dP57X1175
 ```
+
+## Security & Dependency Updates
+
+### 2026-05-13: Dependency audit remediation
+
+Comprehensive `npm audit` remediation resolving **19 known vulnerabilities** (3 low, 7 moderate, 9 high) down to **0**.
+
+#### Context
+
+Triggered by the TanStack npm supply-chain compromise of 2026-05-11 (postmortem: `https://tanstack.com/blog/npm-supply-chain-compromise-postmortem`). The project was **not affected** by that incident — the only TanStack package used is `@tanstack/react-query` (in the `@tanstack/query*` family, which the postmortem explicitly lists as confirmed-clean). The audit and upgrade work below was performed as a precautionary hardening pass while reviewing the dependency tree.
+
+#### Vulnerabilities patched
+
+Transitive vulns resolved via `npm audit fix` (no manifest changes required):
+
+| Package | Severity | Issue |
+|---|---|---|
+| `axios` | high | NO_PROXY hostname normalization bypass (SSRF), prototype-pollution gadgets, header-injection chain, DoS via `__proto__` in `mergeConfig` |
+| `lodash` | high | Prototype pollution in `_.unset`/`_.omit`, code injection via `_.template` |
+| `minimatch` | high | Multiple ReDoS vectors |
+| `picomatch` | high | Method injection in POSIX character classes, ReDoS via extglob quantifiers |
+| `rollup` | high | Arbitrary file write via path traversal |
+| `flatted` | high | Unbounded recursion DoS, prototype pollution via `parse()` |
+| `@remix-run/router` | high | React Router XSS via open redirects |
+| `qs` | moderate | `arrayLimit` bypass DoS in comma parsing and bracket notation |
+| `follow-redirects` | moderate | Custom auth header leak on cross-domain redirect |
+| `ajv` | moderate | ReDoS when using `$data` option |
+| `yaml` | moderate | Stack overflow on deeply nested collections |
+| `brace-expansion` | moderate | Zero-step sequence hang / memory exhaustion |
+| `diff` | low | DoS in `parsePatch`/`applyPatch` |
+| `@supabase/auth-js` | low | Insecure path routing from malformed user input |
+
+Direct dependency bumps (manifest changes):
+
+| Package | Before | After | Reason |
+|---|---|---|---|
+| `postcss` | `8.5.3` (pinned) | `^8.5.14` | [GHSA-qx2v-qp2m-jg93](https://github.com/advisories/GHSA-qx2v-qp2m-jg93): XSS via unescaped `</style>` in stringify output |
+| `vite` | `^5.4.20` | `^7.3.3` | [GHSA-4w7w-66w2-5vf9](https://github.com/advisories/GHSA-4w7w-66w2-5vf9): path traversal in optimized-deps `.map` handling (dev-server only). Major upgrade — chose vite 7 over vite 6 for longer support window, over vite 8 to avoid bleeding-edge |
+| `@vitejs/plugin-react-swc` | `3.8.1` (pinned) | `^4.3.0` | Vite 7 peer-dep compatibility |
+| `lovable-tagger` | `^1.1.8` | `^1.3.0` | Vite 7 peer-dep compatibility |
+
+#### Vite 5 → 7 migration notes
+
+- **`vite.config.ts` required no changes** — the config did not use any APIs removed in Vite 6 or 7 (no `splitVendorChunkPlugin`, no Sass legacy API, no removed SSR APIs).
+- **Node runtime**: Vite 7 requires Node 20.19+ or 22.12+. Confirm CI and Netlify build image meet this — current dev environment uses Node 23.1.0.
+- **Default browser target** changed from `modules` to `baseline-widely-available` in Vite 7. We override with `build.target: "esnext"` in `vite.config.ts`, so this does not affect us.
+- **Sanity checks passed**: `npm run typecheck` clean; `npm run build` succeeds in ~6s.
+- **Dev server (`npm run dev`) not yet smoke-tested under Vite 7** — run locally and verify HMR + custom security headers in `server.headers` still apply.
+
+#### Verification
+
+```bash
+npm audit
+# found 0 vulnerabilities
+```
+
+### Outstanding security hardening (recommended)
+
+1. **Live secrets present in this file's "Environment Variables" section** (Supabase service-role key, Contentful management token, Netlify auth token). These should be:
+   - Rotated immediately at the respective providers
+   - Removed from this file and from git history (via `git filter-repo` or BFG)
+   - Replaced with placeholders or `.env.example` references only
+2. **`npm` config warning**: `Unknown project config "auto-install-peers"` — likely a stale `.npmrc` setting from a prior pnpm migration. Remove if no longer needed.
+3. **`caniuse-lite`** is 13 months stale per the build warning. Run `npx update-browserslist-db@latest` periodically.
 
 ## Future Improvements
 

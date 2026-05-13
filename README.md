@@ -4,8 +4,9 @@
   <img src="https://raw.githubusercontent.com/Dev-Somesh/adhirachna/main/public/adhirachna-uploads/1bb22713-e329-4324-8be6-ed1a3a73cc9d.png" alt="Adhirachna Logo" width="200"/>
   
   [![Netlify Status](https://api.netlify.com/api/v1/badges/ffae4aca-ada0-4b8d-b600-7833e23d7535/deploy-status)](https://app.netlify.com/sites/adhirachna/deploys)
-  [![TypeScript](https://img.shields.io/badge/TypeScript-4.9.5-blue.svg)](https://www.typescriptlang.org/)
-  [![React](https://img.shields.io/badge/React-18.2.0-blue.svg)](https://reactjs.org/)
+  [![TypeScript](https://img.shields.io/badge/TypeScript-5.8-blue.svg)](https://www.typescriptlang.org/)
+  [![React](https://img.shields.io/badge/React-18.3-blue.svg)](https://reactjs.org/)
+  [![Vite](https://img.shields.io/badge/Vite-7.3-646CFF.svg)](https://vite.dev/)
 </div>
 
 ## 📚 Documentation
