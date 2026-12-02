@@ -1,103 +1,37 @@
 import React, { useState } from 'react';
 import Navbar from '../components/Navbar';
 import { Helmet } from 'react-helmet';
-import { useInView, useLazyLoadImage } from '../components/ui/motion';
+import { useInView } from '../components/ui/motion';
 import { ArrowRight } from 'lucide-react';
+import { projects, projectCategories as categories, type Project } from '../data/projects';
 
-// Project data
-const projects = [
-  {
-    id: 1,
-    title: 'Highway Expansion Project',
-    category: 'Infrastructure',
-    location: 'Jaipur-Delhi Highway',
-    year: '2023',
-    description: 'A comprehensive 120km highway expansion project including bridges and toll systems.',
-    detailedDescription: 'This project involved expanding a two-lane highway to a six-lane expressway with enhanced safety features, modern toll systems, and intelligent traffic management infrastructure. The project was completed ahead of schedule with exceptional quality standards.',
-    image: 'https://images.unsplash.com/photo-1545558014-8692077e9b5c?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80',
-    client: 'National Highways Authority',
-  },
-  {
-    id: 2,
-    title: 'Urban Transit System',
-    category: 'Transportation',
-    location: 'Bangalore Metro',
-    year: '2023',
-    description: 'Design and implementation of a modern urban transit system for a growing metropolitan area.',
-    detailedDescription: 'Our team provided comprehensive engineering solutions for this urban transit project, covering structural design, electrical systems, ventilation, and safety mechanisms. The system now serves over 500,000 commuters daily.',
-    image: 'https://images.unsplash.com/photo-1569262587487-b81bfef763b8?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80',
-    client: 'Bangalore Metro Rail Corporation',
-  },
-  {
-    id: 3,
-    title: 'Riverside Commercial Complex',
-    category: 'Commercial',
-    location: 'Ahmedabad, Gujarat',
-    year: '2023',
-    description: 'A multi-use commercial complex with advanced structural design for flood resistance.',
-    detailedDescription: 'This state-of-the-art commercial complex features innovative flood-resistant foundations, energy-efficient building systems, and a sustainable design approach. The complex includes retail spaces, offices, and recreational areas spanning 250,000 sq. ft.',
-    image: 'https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80',
-    client: 'Riverside Developers Ltd.',
-  },
-  {
-    id: 4,
-    title: 'Sustainable Residential Township',
-    category: 'Residential',
-    location: 'Mysore, Karnataka',
-    year: '2023',
-    description: 'An eco-friendly residential township with integrated water conservation systems.',
-    detailedDescription: 'This township project spans 100 acres and incorporates rainwater harvesting, wastewater recycling, solar energy integration, and green building practices. The project received a Platinum LEED certification for its sustainable approach.',
-    image: 'https://images.unsplash.com/photo-1448630360428-65456885c650?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80',
-    client: 'EcoHomes Developers',
-  },
-  {
-    id: 5,
-    title: 'Smart City Infrastructure',
-    category: 'Infrastructure',
-    location: 'Indore, Madhya Pradesh',
-    year: '2023',
-    description: 'Development of intelligent urban infrastructure systems for a growing smart city.',
-    detailedDescription: 'This project involved the implementation of smart traffic management systems, energy-efficient street lighting, environmental monitoring stations, and an integrated command center for city management.',
-    image: 'https://images.unsplash.com/photo-1497366754035-f200968a6e72?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80',
-    client: 'Indore Municipal Corporation',
-  },
-  {
-    id: 6,
-    title: 'Industrial Plant Expansion',
-    category: 'Industrial',
-    location: 'Vadodara, Gujarat',
-    year: '2023',
-    description: 'Expansion and modernization of a manufacturing facility with advanced automation.',
-    detailedDescription: 'Our team provided engineering solutions for expanding this manufacturing plant, including structural design, process engineering, electrical systems, and automation infrastructure. The expansion doubled the production capacity while improving energy efficiency by 30%.',
-    image: 'https://images.unsplash.com/photo-1516937941344-00b4e0337589?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80',
-    client: 'Precision Manufacturing Ltd.',
-  },
-];
+const ProjectVisual = ({ project, className = '' }: { project: Project; className?: string }) => {
+  const Icon = project.icon;
+  return (
+    <div className={`bg-gradient-to-br from-adhirachna-darkblue to-adhirachna-blue flex items-center justify-center ${className}`}>
+      <Icon className="h-20 w-20 text-white/90" strokeWidth={1.25} aria-hidden="true" />
+    </div>
+  );
+};
 
-// Categories for filtering
-const categories = ['All', 'Infrastructure', 'Transportation', 'Commercial', 'Residential', 'Industrial'];
-
-const ProjectCard = ({ project }: { project: typeof projects[0] }) => {
-  const { imageSrc, setImageRef } = useLazyLoadImage(project.image, 'data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iNDAwIiBoZWlnaHQ9IjMwMCIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIj48cmVjdCB3aWR0aD0iNDAwIiBoZWlnaHQ9IjMwMCIgZmlsbD0iI2U2ZTZlNiIvPjwvc3ZnPg==');
+const ProjectCard = ({ project }: { project: Project }) => {
   const [isHovered, setIsHovered] = useState(false);
 
   return (
     <div 
-      className="glass-card overflow-hidden group cursor-pointer"
+      className="glass-card overflow-hidden group cursor-pointer h-full"
       onMouseEnter={() => setIsHovered(true)}
       onMouseLeave={() => setIsHovered(false)}
     >
       <div className="relative h-64 overflow-hidden">
-        <img
-          ref={setImageRef}
-          src={imageSrc}
-          alt={project.title}
-          className={`w-full h-full object-cover transition-transform duration-700 ${isHovered ? 'scale-110' : 'scale-100'}`}
+        <ProjectVisual
+          project={project}
+          className={`w-full h-full transition-transform duration-700 ${isHovered ? 'scale-110' : 'scale-100'}`}
         />
         <div className={`absolute inset-0 bg-adhirachna-darkblue bg-opacity-70 flex items-center justify-center transition-opacity duration-300 ${isHovered ? 'opacity-100' : 'opacity-0'}`}>
-          <div className="text-center">
+          <div className="text-center px-4">
             <div className="text-white text-sm mb-2">{project.location}</div>
-            <div className="text-white text-sm mb-4">Completed: {project.year}</div>
+            <div className="text-white text-sm mb-4">{project.role}</div>
             <button className="btn-primary">View Details</button>
           </div>
         </div>
@@ -106,22 +40,18 @@ const ProjectCard = ({ project }: { project: typeof projects[0] }) => {
         <div className="text-sm text-adhirachna-blue font-medium mb-2">{project.category}</div>
         <h3 className="text-xl font-semibold mb-2 text-adhirachna-darkblue">{project.title}</h3>
         <p className="text-adhirachna-gray mb-4">{project.description}</p>
-        <div className="text-sm text-adhirachna-gray">Client: {project.client}</div>
+        {project.client && <div className="text-sm text-adhirachna-gray">Client: {project.client}</div>}
       </div>
     </div>
   );
 };
 
-const ProjectDetail = ({ project, onClose }: { project: typeof projects[0], onClose: () => void }) => {
+const ProjectDetail = ({ project, onClose }: { project: Project, onClose: () => void }) => {
   return (
     <div className="fixed inset-0 bg-black bg-opacity-50 z-50 flex items-center justify-center p-4">
       <div className="bg-white rounded-lg shadow-xl max-w-4xl w-full max-h-[90vh] overflow-y-auto">
         <div className="relative">
-          <img 
-            src={project.image} 
-            alt={project.title} 
-            className="w-full h-64 object-cover"
-          />
+          <ProjectVisual project={project} className="w-full h-64" />
           <button 
             onClick={onClose}
             className="absolute top-4 right-4 bg-white rounded-full w-8 h-8 flex items-center justify-center text-adhirachna-darkblue hover:bg-adhirachna-light"
@@ -142,13 +72,21 @@ const ProjectDetail = ({ project, onClose }: { project: typeof projects[0], onCl
                   <span className="font-medium">{project.location}</span>
                 </div>
                 <div className="grid grid-cols-2">
-                  <span className="text-adhirachna-gray">Year:</span>
-                  <span className="font-medium">{project.year}</span>
+                  <span className="text-adhirachna-gray">Our role:</span>
+                  <span className="font-medium">{project.role}</span>
                 </div>
-                <div className="grid grid-cols-2">
-                  <span className="text-adhirachna-gray">Client:</span>
-                  <span className="font-medium">{project.client}</span>
-                </div>
+                {project.client && (
+                  <div className="grid grid-cols-2">
+                    <span className="text-adhirachna-gray">Client:</span>
+                    <span className="font-medium">{project.client}</span>
+                  </div>
+                )}
+                {project.year && (
+                  <div className="grid grid-cols-2">
+                    <span className="text-adhirachna-gray">Year:</span>
+                    <span className="font-medium">{project.year}</span>
+                  </div>
+                )}
               </div>
             </div>
             <div>
@@ -174,7 +112,7 @@ const ProjectDetail = ({ project, onClose }: { project: typeof projects[0], onCl
 const Projects = () => {
   const [activeCategory, setActiveCategory] = useState('All');
   const { ref, isInView } = useInView();
-  const [selectedProject, setSelectedProject] = useState<typeof projects[0] | null>(null);
+  const [selectedProject, setSelectedProject] = useState<Project | null>(null);
 
   const filteredProjects = activeCategory === 'All'
     ? projects

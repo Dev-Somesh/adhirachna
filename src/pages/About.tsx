@@ -3,6 +3,7 @@ import { Helmet } from 'react-helmet';
 import { useInView } from '../components/ui/motion';
 import { CheckCircle } from 'lucide-react';
 import { useSiteContent } from '@/context/SiteContext';
+import { getInitials } from '@/lib/initials';
 
 const About = () => {
   const { ref, isInView } = useInView();
@@ -134,15 +135,13 @@ const About = () => {
               <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
                 {visibleTeamMembers.map((member) => (
                   <div key={member.id} className="glass-card p-6 text-center">
-                    <div className="relative w-32 h-32 mx-auto mb-4 overflow-hidden rounded-full">
-                      <img 
-                        src={member.image} 
-                        alt={member.name} 
-                        className="w-full h-full object-cover"
-                        onError={(e) => {
-                          (e.target as HTMLImageElement).src = '/placeholder.svg';
-                        }}
-                      />
+                    <div
+                      className="w-32 h-32 mx-auto mb-4 rounded-full bg-gradient-to-br from-adhirachna-darkblue to-adhirachna-blue flex items-center justify-center"
+                      aria-hidden="true"
+                    >
+                      <span className="text-4xl font-semibold tracking-wide text-white">
+                        {getInitials(member.name)}
+                      </span>
                     </div>
                     <h3 className="text-xl font-semibold mb-1 text-adhirachna-darkblue">{member.name}</h3>
                     <p className="text-adhirachna-blue mb-3">{member.position}</p>

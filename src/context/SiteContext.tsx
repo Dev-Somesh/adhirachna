@@ -127,7 +127,7 @@ const defaultSiteContent: SiteContent = {
       id: "1",
       name: "Anurag Pareek",
       position: "Co-founder & CEO",
-      image: "https://randomuser.me/api/portraits/men/1.jpg",
+      image: "",
       bio: "Co-founder of Adhirachna Engineering Solutions with extensive experience in architectural engineering.",
       role: "master_admin",
       showOnWebsite: true
@@ -136,7 +136,7 @@ const defaultSiteContent: SiteContent = {
       id: "2",
       name: "Priya Sharma",
       position: "Chief Operating Officer",
-      image: "https://randomuser.me/api/portraits/women/2.jpg",
+      image: "",
       bio: "Experienced operations leader with a background in infrastructure project management.",
       role: "admin",
       showOnWebsite: true
@@ -145,7 +145,7 @@ const defaultSiteContent: SiteContent = {
       id: "3",
       name: "Rajesh Kumar",
       position: "Lead Engineer",
-      image: "https://randomuser.me/api/portraits/men/3.jpg",
+      image: "",
       bio: "Structural engineering expert with over 10 years of experience in the field.",
       role: "team_member",
       showOnWebsite: true

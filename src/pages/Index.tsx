@@ -7,6 +7,7 @@ import { useLocation, Link } from 'react-router-dom';
 import { useInView } from '@/components/ui/motion';
 import { ArrowRight, FileText, Building, Shield, Paintbrush } from 'lucide-react';
 import { Helmet } from 'react-helmet';
+import { projects } from '@/data/projects';
 
 const Index = () => {
   const { siteContent } = useSiteContent();
@@ -43,22 +44,7 @@ const Index = () => {
   ];
   
   // Featured projects for homepage
-  const featuredProjects = [
-    {
-      id: 1,
-      title: 'Highway Expansion Project',
-      category: 'Infrastructure',
-      description: 'A comprehensive 120km highway expansion project including bridges and toll systems.',
-      image: 'https://images.unsplash.com/photo-1545558014-8692077e9b5c?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80',
-    },
-    {
-      id: 2,
-      title: 'Urban Transit System',
-      category: 'Transportation',
-      description: 'Design and implementation of a modern urban transit system for a growing metropolitan area.',
-      image: 'https://images.unsplash.com/photo-1569262587487-b81bfef763b8?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80',
-    },
-  ];
+  const featuredProjects = projects;
 
   useEffect(() => {
     // Smooth scroll implementation for anchor links
@@ -221,7 +207,7 @@ const Index = () => {
               Explore some of our recent engineering and infrastructure projects.
             </p>
             
-            <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
+            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
               {featuredProjects.map((project, index) => (
                 <div
                   key={project.id}
@@ -230,11 +216,9 @@ const Index = () => {
                   }`}
                 >
                   <div className="relative h-64 overflow-hidden">
-                    <img
-                      src={project.image}
-                      alt={project.title}
-                      className="w-full h-full object-cover"
-                    />
+                    <div className="w-full h-full bg-gradient-to-br from-adhirachna-darkblue to-adhirachna-blue flex items-center justify-center pb-16">
+                      <project.icon className="h-16 w-16 text-white/90" strokeWidth={1.25} aria-hidden="true" />
+                    </div>
                     <div className="absolute inset-0 bg-gradient-to-t from-black/70 to-transparent flex items-end">
                       <div className="p-6 text-white">
                         <div className="text-sm font-medium mb-2">{project.category}</div>
