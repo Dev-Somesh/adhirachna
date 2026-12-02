@@ -111,6 +111,10 @@ const Contact = () => {
                   <a href="mailto:projects@adhirachna.com" className="text-gray-600 hover:text-adhirachna-blue transition-colors">
                     projects@adhirachna.com
                   </a>
+                  <br />
+                  <a href="mailto:adhirachna@gmail.com" className="text-gray-600 hover:text-adhirachna-blue transition-colors">
+                    adhirachna@gmail.com
+                  </a>
                 </div>
               </div>
 

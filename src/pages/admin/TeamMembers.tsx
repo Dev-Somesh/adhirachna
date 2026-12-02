@@ -10,6 +10,7 @@ import {
   SelectTrigger,
   SelectValue,
 } from "@/components/ui/select";
+import { getInitials } from "@/lib/initials";
 
 // Define labels for roles
 const roleLabels: Record<MemberRole, string> = {
@@ -226,14 +227,12 @@ const TeamMembers = () => {
           {siteContent.teamMembers.map(member => (
             <div key={member.id} className="glass-card p-6">
               <div className="flex items-center mb-4">
-                <img 
-                  src={member.image} 
-                  alt={member.name} 
-                  className="w-16 h-16 rounded-full object-cover mr-4"
-                  onError={(e) => {
-                    (e.target as HTMLImageElement).src = '/placeholder.svg';
-                  }}
-                />
+                <div
+                  className="w-16 h-16 rounded-full mr-4 flex-shrink-0 bg-gradient-to-br from-adhirachna-darkblue to-adhirachna-blue flex items-center justify-center"
+                  aria-hidden="true"
+                >
+                  <span className="text-xl font-semibold text-white">{getInitials(member.name)}</span>
+                </div>
                 <div>
                   <h3 className="text-lg font-semibold text-adhirachna-darkblue">{member.name}</h3>
                   <p className="text-adhirachna-blue">{member.position}</p>

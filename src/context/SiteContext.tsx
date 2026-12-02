@@ -127,7 +127,7 @@ const defaultSiteContent: SiteContent = {
       id: "1",
       name: "Anurag Pareek",
       position: "Co-founder & CEO",
-      image: "https://randomuser.me/api/portraits/men/1.jpg",
+      image: "",
       bio: "Co-founder of Adhirachna Engineering Solutions with extensive experience in architectural engineering.",
       role: "master_admin",
       showOnWebsite: true

@@ -139,6 +139,12 @@ const Footer = ({ className = '' }: FooterProps) => {
                   info@adhirachna.com
                 </a>
               </li>
+              <li className="flex items-center">
+                <Mail className="h-5 w-5 text-adhirachna-green mr-3 flex-shrink-0" />
+                <a href="mailto:adhirachna@gmail.com" className="text-white/70 hover:text-adhirachna-green transition-colors">
+                  adhirachna@gmail.com
+                </a>
+              </li>
             </ul>
             
             <div className="mt-6">

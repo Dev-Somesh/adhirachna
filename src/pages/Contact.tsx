@@ -124,7 +124,8 @@ const Contact = () => {
                       <h4 className="font-medium text-adhirachna-darkblue mb-1">Email Us</h4>
                       <p className="text-adhirachna-gray">
                         info@adhirachna.com<br />
-                        projects@adhirachna.com
+                        projects@adhirachna.com<br />
+                        adhirachna@gmail.com
                       </p>
                     </div>
                   </div>
