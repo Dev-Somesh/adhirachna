@@ -32,6 +32,7 @@ const Navbar = () => {
     { name: 'Services', path: '/services' },
     { name: 'Projects', path: '/projects' },
     { name: 'Blog', path: '/blog' },
+    { name: 'Pitch Deck', path: '/pitch-deck' },
     { name: 'Contact', path: '/contact' }
   ];
 

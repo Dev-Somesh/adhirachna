@@ -27,6 +27,14 @@ import SystemSettings from "./pages/admin/SystemSettings";
 import IndexPage from "./pages/Index";
 import BlogDetailPage from "./pages/BlogDetail";
 import PolicyPage from "./pages/PolicyPage";
+import PitchDeck from "./pages/PitchDeck";
+
+// useParams only works inside a matched <Route>, so read the policy type here
+// rather than in App (where it was always undefined).
+const PolicyRoute = () => {
+  const { type } = useParams();
+  return <PolicyPage type={type as 'privacy' | 'terms' | 'cookie'} />;
+};
 
 // Enhanced RouteValidator with better error handling
 const RouteValidator: React.FC<{ children: React.ReactNode }> = ({ children }) => {
@@ -73,8 +81,8 @@ const RouteValidator: React.FC<{ children: React.ReactNode }> = ({ children }) =
     }
   }, [location, navigate, isAuthenticated, isLoading]);
 
-  // Show loading state while auth is initializing
-  if (isLoading) {
+  // Only admin pages wait for auth; public pages render straight away.
+  if (isLoading && location.pathname.startsWith('/admin')) {
     return (
       <div className="flex items-center justify-center min-h-screen">
         <div className="animate-spin rounded-full h-8 w-8 border-t-2 border-b-2 border-primary"></div>
@@ -166,7 +174,8 @@ function App() {
                   <Route path="/contact" element={<Contact />} />
                   <Route path="/blog" element={<Blog />} />
                   <Route path="/blog/:id" element={<BlogDetailPage />} />
-                  <Route path="/policy/:type" element={<PolicyPage type={useParams().type as 'privacy' | 'terms' | 'cookie'} />} />
+                  <Route path="/policy/:type" element={<PolicyRoute />} />
+                  <Route path="/pitch-deck" element={<PitchDeck />} />
                   <Route path="/login" element={<Login />} />
                   <Route
                     path="/admin/*"

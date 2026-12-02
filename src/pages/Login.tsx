@@ -53,10 +53,11 @@ const Login = () => {
       });
     } catch (err) {
       console.error("Login error:", err);
-      setError(err instanceof Error ? err.message : "An error occurred during login");
+      const message = err instanceof Error ? err.message : "An error occurred during login";
+      setError(message);
       toast({
-        title: "Error",
-        description: "Login failed. Please check your credentials.",
+        title: "Login failed",
+        description: message,
         variant: "destructive",
         duration: 3000
       });

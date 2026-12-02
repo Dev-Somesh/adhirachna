@@ -4,6 +4,7 @@ import { Calendar, User, Eye, Tag, ArrowLeft } from 'lucide-react';
 import { format } from 'date-fns';
 import { documentToReactComponents } from '@contentful/rich-text-react-renderer';
 import { BlogPostEntry, getFields } from '@/types/contentful';
+import { authorName } from '@/lib/authorName';
 
 interface BlogPostProps {
   post: BlogPostEntry;
@@ -15,7 +16,7 @@ const BlogPost = ({ post }: BlogPostProps) => {
   
   // Extract fields safely with explicit properties
   const title = fields.title || 'Untitled';
-  const author = fields.author || 'Unknown';
+  const author = authorName(fields.author);
   const date = fields.date || fields.publishDate || post.sys.createdAt;
   const content = fields.content || fields.body;
   const category = fields.category || 'Uncategorized';

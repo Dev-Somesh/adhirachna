@@ -9,4 +9,8 @@
   X-Frame-Options: DENY
   X-Content-Type-Options: nosniff
   Referrer-Policy: strict-origin-when-cross-origin
-  Permissions-Policy: geolocation=(), microphone=(), camera=() 
+  Permissions-Policy: geolocation=(), microphone=(), camera=()
+
+# Always revalidate the service worker so fixes to it reach visitors promptly.
+/sw.js
+  Cache-Control: no-cache
