@@ -10,7 +10,7 @@ This document details the technical changes, improvements, and fixes implemented
 4. [Deployment Configuration](#deployment-configuration)
 5. [Performance Optimizations](#performance-optimizations)
 6. [Environment Variables](#environment-variables)
-7. [Security & Dependency Updates](#security--dependency-updates)
+7. [Security & Dependency Updates](#security--dependency-updates) (latest: 2026-12-02)
 
 ## Authentication System
 
@@ -153,6 +153,58 @@ NETLIFY_AUTH_TOKEN=nfp_9D599w6dhNMpbung9zzW8n63cq9dP57X1175
 ```
 
 ## Security & Dependency Updates
+
+### 2026-12-02: Dependabot alert remediation
+
+Resolved the open GitHub Dependabot alerts (17 packages). `npm audit` went from **30 vulnerabilities** (17 moderate, 12 high, 1 critical) to **2** (both in `react-router` v6, see "Still open" below).
+
+#### Transitive fixes via `npm audit fix` (lockfile only)
+
+| Package | Before | After |
+|---|---|---|
+| `axios` | 1.16.0 | 1.21.1 |
+| `vite` | 7.3.3 | 7.3.8 |
+| `react-router` / `react-router-dom` | 6.30.3 | 6.30.6 |
+| `@remix-run/router` | 1.23.2 | 1.23.4 |
+| `qs` | 6.15.1 | 6.17.1 |
+| `form-data` | 4.0.5 | 4.0.6 |
+| `js-yaml` | 4.1.1 | 4.3.2 |
+| `brace-expansion` | 1.1.14, 2.1.0 | 1.1.22, 2.1.8, 5.1.2 |
+| `postcss` | 8.5.14 | 8.5.34 |
+| `nanoid` | 3.3.11 | 3.3.20 |
+| `browserslist` | 4.24.4 | 4.29.6 |
+| `source-map-js` | 1.2.1 | 1.3.0 |
+| `follow-redirects` | 1.16.0 | 1.16.3 |
+| `fast-copy` | 2.1.7, 3.0.2 | 2.2.0, 3.1.0 |
+| `@humanfs/node` | 0.16.6 | 0.16.8 |
+| `cross-spawn`, `minimatch`, `glob` | various | patched |
+
+#### Manifest changes (`package.json`)
+
+| Package | Before | After | Reason |
+|---|---|---|---|
+| `zod` | `^3.23.8` | `^4.6.7` | [GHSA-mrhx-c7xc-m3w5](https://github.com/advisories/GHSA-mrhx-c7xc-m3w5): memory exhaustion on oversized constrained collections. Major upgrade |
+| `@hookform/resolvers` | `^3.9.0` | `^5.9.2` | Required for zod 4 support in `zodResolver` |
+| `terser` | `5.39.0` (pinned) | `^5.51.4` | [GHSA-6jpm-p5cq-9q44](https://github.com/advisories/GHSA-6jpm-p5cq-9q44): input sourcemap `sourcesContent` leak |
+| `openai` | `^4.93.0` | removed | Not imported anywhere in the codebase, and its `zod@^3` peer dependency conflicts with zod 4 |
+| `overrides` | | `@tailwindcss/typography > postcss-selector-parser: ^6.1.5` | [GHSA-rj75-hqrm-r3gf](https://github.com/advisories/GHSA-rj75-hqrm-r3gf): typography pins `postcss-selector-parser@6.0.10` exactly |
+
+#### zod 3 to 4 migration notes
+
+- No source changes were needed. Every schema (`src/lib/validations/contact.ts`, `ContactForm.tsx`, `Contact.tsx`, `Login.tsx`, and the admin `Settings`, `SystemSettings`, `ContentManagement` pages) uses only APIs that behave the same in v4: `z.object`, `.min()`, `.email()`, `.url()`, `.optional().or(z.literal(""))`, `.refine()` with `message`/`path`.
+- Custom error messages were checked by running the schemas through `zodResolver` with zod 4; messages come through unchanged.
+- Small behaviour change: in zod 4 an object-level `.refine()` (for example the "Passwords don't match" check in admin Settings) can report alongside field errors, where zod 3 skipped it until the fields were valid.
+- `z.string().email()` / `.url()` still work in v4 but are deprecated in favour of `z.email()` / `z.url()`. Worth migrating when those files are next touched.
+
+#### Verification
+
+- `npm run build`: succeeds.
+- `npx tsc --noEmit -p tsconfig.app.json`: no new errors. Note that `npm run typecheck` uses the root `tsconfig.json`, which has `"files": []` and so checks nothing. Running against `tsconfig.app.json` shows 17 pre-existing errors (unused imports, plus type mismatches in `useBlogPost.ts` and `types/contentful.ts`) unrelated to this change.
+- `npm run lint`: 21 errors / 8 warnings, all pre-existing code-style issues unrelated to this change.
+
+#### Still open
+
+`react-router` 6.30.6 satisfies every react-router alert Dependabot raised, but `npm audit` lists newer advisories that are only patched in **React Router 7** (open redirect via backslash or tab characters in `<Link>`/`useNavigate`/`redirect()`, and a ReDoS in `matchPath`/`matchRoutes` trailing-slash handling). The SSR hydration advisory does not apply to this client-only SPA. Fixing the rest needs a v6 to v7 migration, tracked as a follow-up.
 
 ### 2026-05-13: Dependency audit remediation
 
