@@ -105,7 +105,7 @@ const AdminLayout = ({ children }: AdminLayoutProps) => {
               <img 
                 src="/adhirachna-uploads/AdhirachnaVector.png"
                 alt="Adhirachna Engineering Solutions"
-                className="h-12 w-auto"
+                className="h-[60px] w-auto"
                 onError={(e) => {
                   const target = e.target as HTMLImageElement;
                   target.onerror = null;

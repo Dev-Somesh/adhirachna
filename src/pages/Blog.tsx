@@ -179,7 +179,7 @@ const Blog = () => {
   return (
     <>
       <Navbar />
-      <div className="pt-24 bg-adhirachna-light min-h-screen" ref={ref as React.RefObject<HTMLDivElement>}>
+      <div className="pt-32 bg-adhirachna-light min-h-screen" ref={ref as React.RefObject<HTMLDivElement>}>
         <div className="max-w-7xl mx-auto px-6 md:px-10 py-16">
           <div className="text-center mb-16">
             <h1 className="text-4xl md:text-5xl font-bold text-adhirachna-darkblue mb-4">Our Blog</h1>

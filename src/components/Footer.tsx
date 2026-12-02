@@ -16,7 +16,7 @@ const Footer = ({ className = '' }: FooterProps) => {
                 <img 
                   src="/adhirachna-uploads/1bb22713-e329-4324-8be6-ed1a3a73cc9d.png" 
                   alt="Adhirachna Logo" 
-                  className="h-20 w-auto"
+                  className="h-24 w-auto"
                   onError={(e) => {
                     (e.target as HTMLImageElement).src = '/placeholder.svg';
                     console.error('Failed to load logo image');
