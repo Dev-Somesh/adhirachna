@@ -79,14 +79,14 @@ const Login = () => {
     <div className="min-h-screen flex flex-col">
       <Navbar />
       
-      <div className="flex-grow flex items-center justify-center bg-adhirachna-light pt-24 pb-12">
+      <div className="flex-grow flex items-center justify-center bg-adhirachna-light pt-32 pb-12">
         <div className="glass-card max-w-md w-full p-8">
           <div className="flex justify-center mb-8">
             <Link to="/">
               <img 
                 src="/adhirachna-uploads/AdhirachnaVector.png" 
                 alt="Adhirachna Logo" 
-                className="w-32 h-32 mb-8"
+                className="w-40 h-40 mb-8"
                 onError={(e) => {
                   const target = e.target as HTMLImageElement;
                   target.onerror = null;

@@ -120,7 +120,7 @@ const BlogDetail = () => {
     return (
       <>
         <Navbar />
-        <div className="pt-24 bg-adhirachna-light min-h-screen">
+        <div className="pt-32 bg-adhirachna-light min-h-screen">
           <div className="max-w-7xl mx-auto px-6 md:px-10 py-16">
             <LoadingState />
           </div>
@@ -133,7 +133,7 @@ const BlogDetail = () => {
     return (
       <>
         <Navbar />
-        <div className="pt-24 bg-adhirachna-light min-h-screen">
+        <div className="pt-32 bg-adhirachna-light min-h-screen">
           <div className="max-w-7xl mx-auto px-6 md:px-10 py-16">
             <ErrorState error={postError} />
           </div>
@@ -152,7 +152,7 @@ const BlogDetail = () => {
   return (
     <>
       <Navbar />
-      <div className="pt-24 bg-adhirachna-light min-h-screen" ref={ref as React.RefObject<HTMLDivElement>}>
+      <div className="pt-32 bg-adhirachna-light min-h-screen" ref={ref as React.RefObject<HTMLDivElement>}>
         <div className="max-w-7xl mx-auto px-6 md:px-10 py-16">
           <div className="flex flex-col lg:flex-row gap-10">
             <div 
