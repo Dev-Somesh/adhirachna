@@ -19,8 +19,6 @@ const queryClient = new QueryClient({
   },
 })
 
-// Log environment variables for debugging
-console.log('Environment Variables:', import.meta.env)
 
 // Register service worker with proper error handling
 if ('serviceWorker' in navigator) {

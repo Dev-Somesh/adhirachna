@@ -2,7 +2,6 @@ import { createContext, useContext, useEffect, useState, ReactNode } from "react
 import { Session, User as SupabaseUser, AuthChangeEvent } from "@supabase/supabase-js";
 import { supabase } from "@/lib/supabase";
 import { useNavigate } from "react-router-dom";
-import { Button } from "@/components/ui/button";
 import { toast } from "@/components/ui/use-toast";
 
 interface User extends SupabaseUser {
@@ -21,6 +20,25 @@ interface AuthContextType {
 
 const AuthContext = createContext<AuthContextType | undefined>(undefined);
 
+const AUTH_INIT_TIMEOUT_MS = 5000;
+
+// Remove any persisted Supabase session so a stale token can't keep the
+// client retrying a refresh on every page load.
+function clearStoredSession() {
+  try {
+    Object.keys(localStorage)
+      .filter((key) => /^sb-.*-auth-token$/.test(key) || key === 'supabase.auth.token')
+      .forEach((key) => localStorage.removeItem(key));
+  } catch {
+    // Storage can be unavailable (private mode, blocked cookies); nothing to clear.
+  }
+}
+
+function isNetworkError(err: unknown) {
+  const message = err instanceof Error ? err.message : String(err ?? '');
+  return /failed to fetch|networkerror|load failed|fetch failed/i.test(message);
+}
+
 export function AuthProvider({ children }: { children: ReactNode }) {
   const [user, setUser] = useState<User | null>(null);
   const [session, setSession] = useState<Session | null>(null);
@@ -36,13 +54,22 @@ export function AuthProvider({ children }: { children: ReactNode }) {
         setIsLoading(true);
         setError(null);
         
-        // Get initial session
-        const { data: { session: initialSession }, error: sessionError } = await supabase.auth.getSession();
-        
-        if (sessionError) {
-          console.error('Session error:', sessionError);
-          throw sessionError;
+        // Get initial session. If a stored session can't be refreshed (for
+        // example the auth server is unreachable), getSession() keeps retrying
+        // and never resolves, which left the whole app on a blank loader.
+        // Give up after a few seconds and treat the visitor as signed out.
+        const sessionResult = await Promise.race([
+          supabase.auth.getSession(),
+          new Promise<null>((resolve) => setTimeout(() => resolve(null), AUTH_INIT_TIMEOUT_MS)),
+        ]);
+
+        if (!sessionResult || sessionResult.error) {
+          console.warn('Auth session could not be restored; continuing signed out.', sessionResult?.error);
+          clearStoredSession();
+          return;
         }
+
+        const initialSession = sessionResult.data.session;
 
         if (initialSession) {
           setSession(initialSession);
@@ -71,12 +98,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
         }
       } catch (err) {
         console.error('Error initializing auth:', err);
-        setError(err as Error);
-        toast({
-          title: "Authentication Error",
-          description: "Failed to initialize authentication",
-          variant: "destructive",
-        });
+        clearStoredSession();
       } finally {
         setIsLoading(false);
       }
@@ -177,13 +199,11 @@ export function AuthProvider({ children }: { children: ReactNode }) {
       }
     } catch (err) {
       console.error('Error signing in:', err);
-      setError(err as Error);
-      toast({
-        title: "Login Failed",
-        description: err instanceof Error ? err.message : "An error occurred during login",
-        variant: "destructive",
-      });
-      throw err;
+      const friendly = isNetworkError(err)
+        ? new Error('The login service is unreachable right now. Please try again later.')
+        : (err as Error);
+      setError(friendly);
+      throw friendly;
     } finally {
       setIsLoading(false);
     }
@@ -224,47 +244,8 @@ export function AuthProvider({ children }: { children: ReactNode }) {
     signOut
   };
 
-  if (isLoading) {
-    return (
-      <div className="flex items-center justify-center min-h-screen">
-        <div className="text-center">
-          <div className="animate-spin rounded-full h-8 w-8 border-t-2 border-b-2 border-primary mx-auto mb-4"></div>
-          <p className="text-muted-foreground">Loading authentication...</p>
-        </div>
-      </div>
-    );
-  }
-
-  if (error) {
-    return (
-      <div className="flex items-center justify-center min-h-screen">
-        <div className="text-center p-6 max-w-md">
-          <h2 className="text-2xl font-bold text-red-500 mb-4">Authentication Error</h2>
-          <p className="text-muted-foreground mb-4">{error.message}</p>
-          <div className="space-y-2">
-            <Button
-              variant="outline"
-              onClick={() => {
-                setError(null);
-                navigate('/login');
-              }}
-              className="w-full"
-            >
-              Go to Login
-            </Button>
-            <Button
-              variant="outline"
-              onClick={() => window.location.reload()}
-              className="w-full"
-            >
-              Reload Page
-            </Button>
-          </div>
-        </div>
-      </div>
-    );
-  }
-
+  // Always render the app. Public pages must never wait on auth; admin
+  // routes handle the loading state themselves (see ProtectedRoute).
   return <AuthContext.Provider value={value}>{children}</AuthContext.Provider>;
 }
 

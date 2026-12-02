@@ -131,24 +131,6 @@ const defaultSiteContent: SiteContent = {
       bio: "Co-founder of Adhirachna Engineering Solutions with extensive experience in architectural engineering.",
       role: "master_admin",
       showOnWebsite: true
-    },
-    {
-      id: "2",
-      name: "Priya Sharma",
-      position: "Chief Operating Officer",
-      image: "https://randomuser.me/api/portraits/women/2.jpg",
-      bio: "Experienced operations leader with a background in infrastructure project management.",
-      role: "admin",
-      showOnWebsite: true
-    },
-    {
-      id: "3",
-      name: "Rajesh Kumar",
-      position: "Lead Engineer",
-      image: "https://randomuser.me/api/portraits/men/3.jpg",
-      bio: "Structural engineering expert with over 10 years of experience in the field.",
-      role: "team_member",
-      showOnWebsite: true
     }
   ],
   stats: {
@@ -180,11 +162,22 @@ const defaultSiteContent: SiteContent = {
 
 const SiteContext = createContext<SiteContextType | undefined>(undefined);
 
+const REMOVED_PLACEHOLDER_MEMBERS = ['Priya Sharma', 'Rajesh Kumar'];
+
 export const SiteProvider: React.FC<{ children: React.ReactNode }> = ({ children }) => {
   // Try to load from localStorage or use default
   const [siteContent, setSiteContent] = useState<SiteContent>(() => {
     const savedContent = localStorage.getItem('adhirachna_site_content');
-    return savedContent ? JSON.parse(savedContent) : defaultSiteContent;
+    if (!savedContent) return defaultSiteContent;
+    const parsed: SiteContent = JSON.parse(savedContent);
+    // Earlier versions shipped two placeholder team members as defaults, and
+    // returning visitors still have them saved in localStorage. Drop them.
+    if (Array.isArray(parsed.teamMembers)) {
+      parsed.teamMembers = parsed.teamMembers.filter(
+        (m) => !REMOVED_PLACEHOLDER_MEMBERS.includes(m.name)
+      );
+    }
+    return parsed;
   });
 
   // Save to localStorage whenever content changes

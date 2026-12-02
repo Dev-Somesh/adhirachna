@@ -247,8 +247,8 @@ const Projects = () => {
                 </div>
                 <div className="text-right">
                   <div className="inline-block bg-adhirachna-light p-6 rounded-lg">
-                    <div className="text-4xl font-bold text-adhirachna-green mb-2">100+</div>
-                    <div className="text-adhirachna-darkblue">Projects Completed</div>
+                    <div className="text-4xl font-bold text-adhirachna-green mb-2">7+</div>
+                    <div className="text-adhirachna-darkblue">Projects Delivered</div>
                   </div>
                 </div>
               </div>

@@ -14,6 +14,7 @@ import type { Category } from '@/types/blog';
 import type { BlogPost as ContentfulBlogPost } from '@/types/contentful';
 import { getBlogPosts } from '@/services/blogService';
 import { getFields } from '@/types/contentful';
+import { authorName } from '@/lib/authorName';
 
 // Define internal BlogPost type for converted posts
 interface InternalBlogPost {
@@ -41,7 +42,7 @@ const convertContentfulPosts = (contentfulPosts: ContentfulBlogPost[]): Internal
       title: fields.title || 'Untitled',
       excerpt: fields.excerpt || '',
       content: '', // We don't store the full content in the list view
-      author: fields.author || 'Unknown',
+      author: authorName(fields.author),
       date: fields.date || fields.publishDate || post.sys.createdAt,
       category: fields.category || 'Uncategorized',
       image: fields.featuredImage?.fields?.file?.url 
