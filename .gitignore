@@ -34,3 +34,7 @@ yarn-error.log*
 
 # Local Netlify folder
 .netlify
+
+# Environment files hold secrets: never commit them. Only the template is tracked.
+.env*
+!.env.example
