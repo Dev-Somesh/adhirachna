@@ -8,23 +8,35 @@ import {
   ChevronRight,
   ClipboardList,
   Download,
+  Droplets,
+  Factory,
   FileText,
+  GraduationCap,
   Hammer,
+  Hospital,
   LineChart,
   Mail,
   MapPin,
   Maximize2,
   Phone,
+  Plane,
   Ruler,
   ShieldCheck,
   Sofa,
+  TrainFront,
+  Waves,
   Wrench,
   X,
+  type LucideIcon,
 } from 'lucide-react';
 
-// Content below mirrors what is already published on the site (About, Services,
-// Contact). Anything in [square brackets] is a placeholder for the team to fill
-// in with verified figures before the deck is shared.
+// Sources for the content below (confirm with the team before sharing the deck):
+// - Company, services, process and values: the existing About and Services pages.
+// - Projects, clients and roles: src/data/projects.ts on the feat/real-company-content
+//   branch, plus structural drawings published on Scribd under
+//   "Adhirachna Engineering Solutions".
+// - Growth plan and "the opportunity": a draft built from the projects above.
+//   The team should confirm or rewrite these in their own words.
 
 const LOGO = '/adhirachna-uploads/AdhirachnaVector.png';
 
@@ -56,46 +68,57 @@ const capabilities = [
   'Infrastructure Development',
 ];
 
-const values = [
-  { title: 'Excellence', text: 'The highest quality in every part of our work.' },
-  { title: 'Innovation', text: 'Creative, modern solutions to complex engineering problems.' },
-  { title: 'Integrity', text: 'Transparent, honest and ethical in every relationship.' },
-];
-
-// Selected work, taken from structural drawings published on Scribd under
-// "Adhirachna Engineering Solutions" (scribd.com/search?query=adhirachna%20engineering%20solutions).
-// Confirm names, clients and scope with the team before sharing the deck.
-const projects = [
+const projects: { icon: LucideIcon; sector: string; title: string; text: string }[] = [
   {
-    sector: 'Aviation & security',
-    title: 'CISF infrastructure augmentation, Jodhpur Airport',
-    text: 'Structural drawings for CISF barracks: footing layouts, column centre lines and beam layouts.',
-  },
-  {
+    icon: TrainFront,
     sector: 'Railways',
-    title: 'Gangrar station building, Rajasthan',
-    text: 'Structural design: column schedules, tie beams, and floor and roof slab details.',
+    title: 'Gangrar Railway Station Building',
+    text: 'Ajmer Division. Structural design consultant to VPRPL-SBEL JV.',
   },
   {
+    icon: Hospital,
+    sector: 'Railways',
+    title: 'Railway Health Unit, Barmer',
+    text: 'North Western Railway. Architectural and structural drawings for Jangid Engineering Works.',
+  },
+  {
+    icon: Plane,
+    sector: 'Aviation & security',
+    title: 'CISF facilities, Jodhpur Airport',
+    text: 'Structural drawings for CISF barracks: footings, columns and beams.',
+  },
+  {
+    icon: Factory,
     sector: 'Railways · Industrial',
-    title: 'Pre-engineered wagon shed, Loco Workshop Ajmer',
-    text: 'Foundations, surge beams, trusses and end-wall details for a broad gauge wagon facility shed.',
+    title: 'Wagon shed, Loco Workshop Ajmer',
+    text: 'Pre-engineered shed: foundations, surge beams, trusses and end walls.',
   },
   {
+    icon: GraduationCap,
+    sector: 'Research',
+    title: 'Consultancy with SVNIT Surat',
+    text: 'Technical consultancy and applied civil engineering research, FY 2023-24.',
+  },
+  {
+    icon: Waves,
     sector: 'Irrigation',
     title: 'Canal rehabilitation',
     text: 'Design of protection walls along rehabilitated canal reaches.',
   },
   {
+    icon: Droplets,
     sector: 'Water',
     title: 'Intake well',
     text: 'Structural and reinforcement design for a water intake well.',
   },
 ];
 
-const Placeholder =({ children }: { children: ReactNode }) => (
-  <span className="rounded bg-amber-100 px-1.5 text-amber-800 ring-1 ring-amber-300">{children}</span>
-);
+const quickFacts = [
+  { value: 'Aug 2023', label: 'Founded' },
+  { value: 'Jaipur', label: 'Headquarters' },
+  { value: `${projects.length}`, label: 'Documented projects' },
+  { value: '5', label: 'Sectors served' },
+];
 
 const SlideFrame = ({
   index,
@@ -109,7 +132,7 @@ const SlideFrame = ({
   children: ReactNode;
 }) => (
   <section
-    className={`deck-slide relative flex w-full flex-col overflow-hidden rounded-2xl p-6 shadow-card sm:p-10 md:aspect-[16/9] md:p-14 ${
+    className={`deck-slide relative flex w-full flex-col overflow-hidden rounded-2xl p-6 shadow-card sm:p-10 md:aspect-[16/9] md:p-12 ${
       dark ? 'bg-adhirachna-darkblue text-white' : 'bg-white text-adhirachna-dark'
     }`}
   >
@@ -139,7 +162,16 @@ const Eyebrow = ({ children, dark = false }: { children: ReactNode; dark?: boole
   </p>
 );
 
+const Title = ({ children, dark = false }: { children: ReactNode; dark?: boolean }) => (
+  <h2
+    className={`font-display text-3xl font-semibold md:text-4xl ${dark ? 'text-white' : 'text-adhirachna-darkblue'}`}
+  >
+    {children}
+  </h2>
+);
+
 const slides: { dark?: boolean; body: ReactNode }[] = [
+  // 1. Cover
   {
     dark: true,
     body: (
@@ -149,44 +181,53 @@ const slides: { dark?: boolean; body: ReactNode }[] = [
           Building the Future <span className="text-adhirachna-green">Together</span>
         </h2>
         <p className="mt-6 max-w-2xl text-lg text-white/80 md:text-xl">
-          Infrastructure development and engineering consultancy, based in Jaipur, Rajasthan.
+          Structural design and engineering consultancy for railway, defence, irrigation and public infrastructure.
+          Based in Jaipur, Rajasthan.
         </p>
         <p className="mt-10 text-sm text-white/60">Company overview</p>
       </div>
     ),
   },
+  // 2. Who we are
   {
     body: (
-      <div className="grid flex-1 items-center gap-10 md:grid-cols-2">
-        <div>
-          <Eyebrow>Who we are</Eyebrow>
-          <h2 className="font-display text-3xl font-semibold text-adhirachna-darkblue md:text-4xl">
-            A growing engineering consultancy, founded in August 2023
-          </h2>
-          <p className="mt-5 text-adhirachna-gray md:text-lg">
-            Co-founded by Anurag Pareek, Adhirachna brings engineers, designers and consultants together to take
-            infrastructure projects from first idea to finished work, with a focus on sustainable development and
-            long-term performance.
-          </p>
+      <div className="flex flex-1 flex-col">
+        <div className="grid flex-1 items-center gap-10 md:grid-cols-2">
+          <div>
+            <Eyebrow>Who we are</Eyebrow>
+            <Title>A young, hands-on engineering consultancy</Title>
+            <p className="mt-5 text-adhirachna-gray md:text-lg">
+              Co-founded in August 2023 by Anurag Pareek, Adhirachna works alongside contractors, joint ventures and
+              institutions to turn infrastructure projects into buildable designs: drawings, schedules and details a
+              site team can work from.
+            </p>
+          </div>
+          <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
+            {capabilities.map((c) => (
+              <div key={c} className="flex items-center rounded-xl bg-adhirachna-light p-3">
+                <CheckCircle className="mr-3 h-5 w-5 flex-shrink-0 text-adhirachna-green" />
+                <span className="text-sm font-medium text-adhirachna-darkblue">{c}</span>
+              </div>
+            ))}
+          </div>
         </div>
-        <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
-          {capabilities.map((c) => (
-            <div key={c} className="flex items-center rounded-xl bg-adhirachna-light p-4">
-              <CheckCircle className="mr-3 h-5 w-5 flex-shrink-0 text-adhirachna-green" />
-              <span className="font-medium text-adhirachna-darkblue">{c}</span>
+        <div className="mt-6 grid grid-cols-2 gap-3 md:grid-cols-4">
+          {quickFacts.map((f) => (
+            <div key={f.label} className="rounded-xl border border-adhirachna-lightgray px-4 py-3">
+              <div className="font-display text-2xl font-semibold text-adhirachna-blue">{f.value}</div>
+              <div className="text-xs text-adhirachna-gray">{f.label}</div>
             </div>
           ))}
         </div>
       </div>
     ),
   },
+  // 3. What we do
   {
     body: (
       <div className="flex flex-1 flex-col">
         <Eyebrow>What we do</Eyebrow>
-        <h2 className="font-display text-3xl font-semibold text-adhirachna-darkblue md:text-4xl">
-          End-to-end engineering services
-        </h2>
+        <Title>End-to-end engineering services</Title>
         <div className="mt-8 grid flex-1 grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
           {services.map(({ icon: Icon, title, text }) => (
             <div key={title} className="flex items-start rounded-xl border border-adhirachna-lightgray p-4">
@@ -203,13 +244,12 @@ const slides: { dark?: boolean; body: ReactNode }[] = [
       </div>
     ),
   },
+  // 4. How we work
   {
     body: (
       <div className="flex flex-1 flex-col">
         <Eyebrow>How we work</Eyebrow>
-        <h2 className="font-display text-3xl font-semibold text-adhirachna-darkblue md:text-4xl">
-          A clear process, from brief to handover
-        </h2>
+        <Title>A clear process, from brief to handover</Title>
         <div className="mt-10 grid flex-1 grid-cols-1 gap-6 md:grid-cols-4">
           {steps.map((s, i) => (
             <div key={s.n} className="relative rounded-xl bg-adhirachna-light p-6">
@@ -225,78 +265,178 @@ const slides: { dark?: boolean; body: ReactNode }[] = [
       </div>
     ),
   },
-  {
-    dark: true,
-    body: (
-      <div className="flex flex-1 flex-col">
-        <Eyebrow dark>Why Adhirachna</Eyebrow>
-        <h2 className="font-display text-3xl font-semibold md:text-4xl">What clients can count on</h2>
-        <div className="mt-10 grid flex-1 grid-cols-1 gap-6 md:grid-cols-3">
-          {values.map((v) => (
-            <div key={v.title} className="rounded-xl border border-white/15 bg-white/5 p-6">
-              <h3 className="font-display text-2xl font-semibold text-adhirachna-green">{v.title}</h3>
-              <p className="mt-3 text-white/80">{v.text}</p>
-            </div>
-          ))}
-        </div>
-      </div>
-    ),
-  },
+  // 5. Selected work
   {
     body: (
       <div className="flex flex-1 flex-col">
         <Eyebrow>Track record</Eyebrow>
-        <div className="flex flex-wrap items-end justify-between gap-4">
-          <h2 className="font-display text-3xl font-semibold text-adhirachna-darkblue md:text-4xl">
-            Selected work
-          </h2>
-          <p className="text-sm text-adhirachna-gray">
-            <Placeholder>[#]</Placeholder> projects delivered · <Placeholder>[#]</Placeholder> clients served
-          </p>
-        </div>
-        <div className="mt-6 grid flex-1 grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-3">
-          {projects.map((p) => (
-            <div key={p.title} className="rounded-xl border border-adhirachna-lightgray p-4">
-              <p className="text-xs font-semibold uppercase tracking-wider text-adhirachna-green">{p.sector}</p>
-              <h3 className="mt-1 font-semibold leading-snug text-adhirachna-darkblue">{p.title}</h3>
-              <p className="mt-1 text-sm text-adhirachna-gray">{p.text}</p>
+        <Title>Selected work</Title>
+        <div className="mt-6 grid flex-1 grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-4">
+          {projects.map(({ icon: Icon, sector, title, text }) => (
+            <div key={title} className="rounded-xl border border-adhirachna-lightgray p-4">
+              <div className="flex items-center gap-2">
+                <Icon className="h-4 w-4 text-adhirachna-green" />
+                <p className="text-[11px] font-semibold uppercase tracking-wider text-adhirachna-green">{sector}</p>
+              </div>
+              <h3 className="mt-1.5 text-sm font-semibold leading-snug text-adhirachna-darkblue">{title}</h3>
+              <p className="mt-1 text-xs text-adhirachna-gray">{text}</p>
             </div>
           ))}
           <div className="flex items-center rounded-xl bg-adhirachna-darkblue p-4 text-white">
             <p className="text-sm text-white/85">
-              Structural design across aviation, railway, irrigation and water infrastructure.
+              Railways, aviation and security, irrigation, water and research, in under three years.
             </p>
           </div>
         </div>
       </div>
     ),
   },
+  // 6. Featured project
+  {
+    body: (
+      <div className="grid flex-1 gap-8 md:grid-cols-5">
+        <div className="flex flex-col justify-center rounded-2xl bg-adhirachna-darkblue p-8 text-white md:col-span-2">
+          <TrainFront className="h-12 w-12 text-adhirachna-green" strokeWidth={1.5} />
+          <Eyebrow dark>Featured project</Eyebrow>
+          <h2 className="font-display text-2xl font-semibold md:text-3xl">Gangrar Railway Station Building</h2>
+          <dl className="mt-6 space-y-3 text-sm">
+            <div>
+              <dt className="text-white/60">Client</dt>
+              <dd>M/s VPRPL-SBEL JV, Jodhpur</dd>
+            </div>
+            <div>
+              <dt className="text-white/60">Location</dt>
+              <dd>Gangrar, Ajmer Division (Bhilwara section)</dd>
+            </div>
+            <div>
+              <dt className="text-white/60">Our role</dt>
+              <dd>Structural design consultant</dd>
+            </div>
+          </dl>
+        </div>
+        <div className="flex flex-col justify-center md:col-span-3">
+          <Title>Complete structural framing for a new station building</Title>
+          <ul className="mt-6 space-y-3">
+            {[
+              'Footing and column schedules',
+              'Tie beam layouts',
+              'First floor roof beam and mumty beam layouts',
+              'Floor and roof slab details',
+              'Beam schedules and detailed cross sections',
+            ].map((item) => (
+              <li key={item} className="flex items-start">
+                <CheckCircle className="mr-3 mt-0.5 h-5 w-5 flex-shrink-0 text-adhirachna-green" />
+                <span className="text-adhirachna-darkblue">{item}</span>
+              </li>
+            ))}
+          </ul>
+          <p className="mt-6 text-sm text-adhirachna-gray">
+            A full drawing set the contractor could build from, delivered as design consultant to the joint venture.
+          </p>
+        </div>
+      </div>
+    ),
+  },
+  // 7. Clients and collaborators
+  {
+    body: (
+      <div className="flex flex-1 flex-col">
+        <Eyebrow>Clients &amp; collaborators</Eyebrow>
+        <Title>Trusted by contractors and institutions</Title>
+        <div className="mt-8 grid grid-cols-1 gap-4 md:grid-cols-3">
+          {[
+            { name: 'VPRPL-SBEL JV', place: 'Jodhpur', work: 'Gangrar Railway Station Building' },
+            { name: 'Jangid Engineering Works', place: 'Jaipur', work: 'Railway Health Unit, Barmer' },
+            { name: 'SVNIT Surat', place: 'Gujarat', work: 'Technical consultancy and research, FY 2023-24' },
+          ].map((c) => (
+            <div key={c.name} className="rounded-xl bg-adhirachna-light p-6">
+              <h3 className="font-display text-xl font-semibold text-adhirachna-darkblue">{c.name}</h3>
+              <p className="text-sm text-adhirachna-gray">{c.place}</p>
+              <p className="mt-4 text-sm text-adhirachna-darkblue">{c.work}</p>
+            </div>
+          ))}
+        </div>
+        <div className="mt-6 flex flex-1 items-end">
+          <div className="w-full rounded-xl border border-adhirachna-lightgray p-5">
+            <p className="text-sm font-semibold uppercase tracking-wider text-adhirachna-blue">Projects delivered for</p>
+            <p className="mt-2 text-adhirachna-darkblue">
+              North Western Railway (Jodhpur and Ajmer divisions) · CISF facilities at Jodhpur Airport
+            </p>
+          </div>
+        </div>
+      </div>
+    ),
+  },
+  // 8. Why Adhirachna
+  {
+    dark: true,
+    body: (
+      <div className="flex flex-1 flex-col">
+        <Eyebrow dark>Why Adhirachna</Eyebrow>
+        <Title dark>What clients can count on</Title>
+        <div className="mt-8 grid flex-1 grid-cols-1 gap-5 md:grid-cols-3">
+          {[
+            {
+              title: 'Construction-ready drawings',
+              text: 'Layouts, schedules and sections that site teams can build from, not just concept designs.',
+            },
+            {
+              title: 'Built for contractors',
+              text: 'We work as the design partner to contractors and JVs delivering government projects.',
+            },
+            {
+              title: 'Academic depth',
+              text: 'Applied research and consultancy with SVNIT Surat keeps our methods current.',
+            },
+          ].map((v) => (
+            <div key={v.title} className="rounded-xl border border-white/15 bg-white/5 p-6">
+              <h3 className="font-display text-xl font-semibold text-adhirachna-green">{v.title}</h3>
+              <p className="mt-3 text-white/80">{v.text}</p>
+            </div>
+          ))}
+        </div>
+        <p className="mt-6 text-sm text-white/70">
+          Guided by three values: <span className="text-white">Excellence</span>,{' '}
+          <span className="text-white">Innovation</span> and <span className="text-white">Integrity</span>.
+        </p>
+      </div>
+    ),
+  },
+  // 9. Growth plan (draft for the team to confirm)
   {
     body: (
       <div className="grid flex-1 items-center gap-10 md:grid-cols-2">
         <div>
           <Eyebrow>Where we're going</Eyebrow>
-          <h2 className="font-display text-3xl font-semibold text-adhirachna-darkblue md:text-4xl">
-            Growth plan
-          </h2>
+          <Title>Growth plan</Title>
           <ul className="mt-6 space-y-4">
-            {[1, 2, 3].map((n) => (
-              <li key={n} className="flex items-start">
+            {[
+              'Deepen railway work across North Western Railway divisions: station buildings, health units, workshops and sheds.',
+              'Grow defence, security and government building work, building on the CISF project at Jodhpur Airport.',
+              'Win earlier and later stages of projects through DPRs, third party verification and structural health monitoring.',
+            ].map((goal) => (
+              <li key={goal} className="flex items-start">
                 <CheckCircle className="mr-3 mt-0.5 h-5 w-5 flex-shrink-0 text-adhirachna-green" />
-                <Placeholder>[Goal {n} for the next 12 to 24 months]</Placeholder>
+                <span className="text-adhirachna-darkblue">{goal}</span>
               </li>
             ))}
           </ul>
         </div>
         <div className="rounded-2xl bg-adhirachna-darkblue p-8 text-white">
           <Eyebrow dark>The opportunity</Eyebrow>
-          <p className="text-lg text-white/85">
-            <Placeholder>[What you are looking for: partnerships, tenders, funding, hiring]</Placeholder>
+          <p className="text-lg text-white/90">
+            We're looking to partner with EPC contractors, joint ventures and government bodies that need a responsive
+            structural design consultant in Rajasthan and beyond.
+          </p>
+          <p className="mt-4 text-white/70">
+            If you're bidding on or delivering a project, bring us in early. We'll help you get to a buildable design
+            faster.
           </p>
         </div>
       </div>
     ),
   },
+  // 10. Contact
   {
     dark: true,
     body: (
@@ -376,7 +516,7 @@ const PitchDeck = () => {
         <title>Pitch Deck | Adhirachna Engineering Solutions</title>
         <meta
           name="description"
-          content="Company overview of Adhirachna Engineering Solutions: who we are, what we do, how we work and how to reach us."
+          content="Company overview of Adhirachna Engineering Solutions: services, selected railway, aviation and irrigation projects, clients, and how to reach us."
         />
       </Helmet>
 
