@@ -47,7 +47,7 @@ const Navbar = () => {
             <img 
               src="/adhirachna-uploads/AdhirachnaVector.png"
               alt="Adhirachna Engineering Solutions"
-              className="h-24 w-auto"
+              className="h-20 w-auto"
               onError={(e) => {
                 const target = e.target as HTMLImageElement;
                 target.onerror = null;

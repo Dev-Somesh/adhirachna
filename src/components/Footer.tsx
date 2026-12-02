@@ -122,15 +122,15 @@ const Footer = ({ className = '' }: FooterProps) => {
               <li className="flex items-start">
                 <MapPin className="h-5 w-5 text-adhirachna-green mr-3 mt-1 flex-shrink-0" />
                 <span className="text-white/70">
-                  Villa No. 04, Aditi Villas<br />
-                  Jagatpura, Jaipur<br />
-                  Rajasthan, 302017
+                  Utsav Apartment, 28/E/303<br />
+                  Sector 28, Pratap Nagar<br />
+                  Jaipur, Rajasthan 302033
                 </span>
               </li>
               <li className="flex items-center">
                 <Phone className="h-5 w-5 text-adhirachna-green mr-3 flex-shrink-0" />
-                <a href="tel:+919602443346" className="text-white/70 hover:text-adhirachna-green transition-colors">
-                  +91 9602443346
+                <a href="tel:+919782812009" className="text-white/70 hover:text-adhirachna-green transition-colors">
+                  +91 97828 12009
                 </a>
               </li>
               <li className="flex items-center">

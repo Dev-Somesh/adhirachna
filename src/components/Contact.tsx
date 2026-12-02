@@ -90,9 +90,9 @@ const Contact = () => {
                 <div>
                   <h3 className="font-medium text-lg">Location</h3>
                   <p className="text-gray-600">
-                    Villa No. 04, Aditi Villas<br />
-                    Jagatpura, Jaipur<br />
-                    Rajasthan, 302017<br />
+                    Utsav Apartment, 28/E/303<br />
+                    Sector 28, Pratap Nagar<br />
+                    Jaipur, Rajasthan 302033<br />
                     India
                   </p>
                 </div>
@@ -120,8 +120,8 @@ const Contact = () => {
                 </div>
                 <div>
                   <h3 className="font-medium text-lg">Phone</h3>
-                  <a href="tel:+919602443346" className="text-gray-600 hover:text-adhirachna-blue transition-colors">
-                    +91 9602443346
+                  <a href="tel:+919782812009" className="text-gray-600 hover:text-adhirachna-blue transition-colors">
+                    +91 97828 12009
                   </a>
                 </div>
               </div>
@@ -150,8 +150,8 @@ const Contact = () => {
                 <div>
                   <h3 className="font-medium text-lg">Working Hours</h3>
                   <p className="text-gray-600">
-                    Monday - Friday: 9:00 AM - 6:00 PM<br />
-                    Saturday: 9:00 AM - 1:00 PM
+                    Monday - Saturday: 10:00 AM - 7:00 PM<br />
+                    Sunday: Closed
                   </p>
                 </div>
               </div>
