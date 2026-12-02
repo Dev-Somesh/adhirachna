@@ -1,18 +1,18 @@
 import { createClient, PostgrestError } from '@supabase/supabase-js';
 
-const supabaseUrl = import.meta.env.VITE_SUPABASE_URL;
-const supabaseAnonKey = import.meta.env.VITE_SUPABASE_ANON_KEY;
+const envUrl = import.meta.env.VITE_SUPABASE_URL;
+const envKey = import.meta.env.VITE_SUPABASE_ANON_KEY;
 
-if (!supabaseUrl || !supabaseAnonKey) {
-  const error = new Error('Missing Supabase environment variables');
-  console.error('Supabase configuration error:', {
-    error: error.message,
-    hasUrl: !!supabaseUrl,
-    hasKey: !!supabaseAnonKey,
-    timestamp: new Date().toISOString()
-  });
-  throw error;
+export const isSupabaseConfigured = Boolean(envUrl && envKey);
+
+if (!isSupabaseConfigured) {
+  // Do not throw here: this module loads with the whole app, and a throw
+  // blanks every page. Use a placeholder so only auth calls fail.
+  console.warn('Supabase is not configured (VITE_SUPABASE_URL / VITE_SUPABASE_ANON_KEY). Login is disabled.');
 }
+
+const supabaseUrl = envUrl || 'https://supabase-not-configured.invalid';
+const supabaseAnonKey = envKey || 'not-configured';
 
 // Create Supabase client with enhanced error handling
 export const supabase = createClient(supabaseUrl, supabaseAnonKey, {
