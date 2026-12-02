@@ -40,6 +40,10 @@ import {
 
 const LOGO = '/adhirachna-uploads/AdhirachnaVector.png';
 
+// Design size of a slide in presenter mode; it is scaled up or down to fit the screen.
+const SLIDE_W = 960;
+const SLIDE_H = 540;
+
 const services = [
   { icon: Ruler, title: 'Engineering Designs & Drawings', text: 'Precise designs built for functionality and safety.' },
   { icon: ClipboardList, title: 'Planning & Project Management', text: 'Timely delivery within budget.' },
@@ -228,9 +232,9 @@ const slides: { dark?: boolean; body: ReactNode }[] = [
       <div className="flex flex-1 flex-col">
         <Eyebrow>What we do</Eyebrow>
         <Title>End-to-end engineering services</Title>
-        <div className="mt-8 grid flex-1 grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
+        <div className="mt-5 grid flex-1 grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-3">
           {services.map(({ icon: Icon, title, text }) => (
-            <div key={title} className="flex items-start rounded-xl border border-adhirachna-lightgray p-4">
+            <div key={title} className="flex items-start rounded-xl border border-adhirachna-lightgray p-3">
               <div className="mr-3 rounded-lg bg-adhirachna-blue/10 p-2">
                 <Icon className="h-5 w-5 text-adhirachna-blue" />
               </div>
@@ -284,7 +288,7 @@ const slides: { dark?: boolean; body: ReactNode }[] = [
           ))}
           <div className="flex items-center rounded-xl bg-adhirachna-darkblue p-4 text-white">
             <p className="text-sm text-white/85">
-              Railways, aviation and security, irrigation, water and research, in under three years.
+              Railways, aviation and security, irrigation, water and research, since 2023.
             </p>
           </div>
         </div>
@@ -343,21 +347,22 @@ const slides: { dark?: boolean; body: ReactNode }[] = [
       <div className="flex flex-1 flex-col">
         <Eyebrow>Clients &amp; collaborators</Eyebrow>
         <Title>Trusted by contractors and institutions</Title>
-        <div className="mt-8 grid grid-cols-1 gap-4 md:grid-cols-3">
+        <div className="mt-6 grid flex-1 grid-cols-1 gap-4 md:grid-cols-3">
           {[
-            { name: 'VPRPL-SBEL JV', place: 'Jodhpur', work: 'Gangrar Railway Station Building' },
-            { name: 'Jangid Engineering Works', place: 'Jaipur', work: 'Railway Health Unit, Barmer' },
-            { name: 'SVNIT Surat', place: 'Gujarat', work: 'Technical consultancy and research, FY 2023-24' },
-          ].map((c) => (
-            <div key={c.name} className="rounded-xl bg-adhirachna-light p-6">
-              <h3 className="font-display text-xl font-semibold text-adhirachna-darkblue">{c.name}</h3>
+            { icon: TrainFront, name: 'VPRPL-SBEL JV', place: 'Jodhpur', work: 'Gangrar Railway Station Building' },
+            { icon: Hospital, name: 'Jangid Engineering Works', place: 'Jaipur', work: 'Railway Health Unit, Barmer' },
+            { icon: GraduationCap, name: 'SVNIT Surat', place: 'Gujarat', work: 'Technical consultancy and research, FY 2023-24' },
+          ].map(({ icon: Icon, ...c }) => (
+            <div key={c.name} className="flex flex-col rounded-xl bg-adhirachna-light p-6">
+              <Icon className="h-8 w-8 text-adhirachna-green" strokeWidth={1.5} />
+              <h3 className="mt-4 font-display text-xl font-semibold text-adhirachna-darkblue">{c.name}</h3>
               <p className="text-sm text-adhirachna-gray">{c.place}</p>
-              <p className="mt-4 text-sm text-adhirachna-darkblue">{c.work}</p>
+              <p className="mt-auto pt-4 text-adhirachna-darkblue">{c.work}</p>
             </div>
           ))}
         </div>
-        <div className="mt-6 flex flex-1 items-end">
-          <div className="w-full rounded-xl border border-adhirachna-lightgray p-5">
+        <div className="mt-4">
+          <div className="w-full rounded-xl border border-adhirachna-lightgray p-4">
             <p className="text-sm font-semibold uppercase tracking-wider text-adhirachna-blue">Projects delivered for</p>
             <p className="mt-2 text-adhirachna-darkblue">
               North Western Railway (Jodhpur and Ajmer divisions) · CISF facilities at Jodhpur Airport
@@ -474,8 +479,19 @@ const slides: { dark?: boolean; body: ReactNode }[] = [
 const PitchDeck = () => {
   const [presenting, setPresenting] = useState(false);
   const [current, setCurrent] = useState(0);
+  const [scale, setScale] = useState(1);
   const presenterRef = useRef<HTMLDivElement>(null);
   const total = slides.length;
+
+  // Fit the fixed-size slide to the screen (also re-runs when fullscreen kicks in).
+  useEffect(() => {
+    if (!presenting) return;
+    const fit = () =>
+      setScale(Math.min(window.innerWidth / SLIDE_W, window.innerHeight / SLIDE_H) * 0.94);
+    fit();
+    window.addEventListener('resize', fit);
+    return () => window.removeEventListener('resize', fit);
+  }, [presenting]);
 
   const go = useCallback((delta: number) => {
     setCurrent((c) => Math.min(total - 1, Math.max(0, c + delta)));
@@ -572,11 +588,21 @@ const PitchDeck = () => {
       {presenting && (
         <div
           ref={presenterRef}
-          className="fixed inset-0 z-50 flex items-center justify-center bg-adhirachna-dark p-4 md:p-10"
+          className="fixed inset-0 z-50 flex items-center justify-center overflow-hidden bg-adhirachna-dark"
           role="dialog"
           aria-label="Pitch deck presentation"
         >
-          <div className="w-full max-w-[calc((100vh-5rem)*16/9)]">
+          {/* Lay the slide out at a fixed 1280x720 and scale the whole thing to
+              the screen, so text grows with the slide instead of leaving it empty. */}
+          <div
+            className="flex-shrink-0"
+            style={{
+              width: SLIDE_W,
+              height: SLIDE_H,
+              transform: `scale(${scale})`,
+              transformOrigin: 'center center',
+            }}
+          >
             <SlideFrame index={current} total={total} dark={slides[current].dark}>
               {slides[current].body}
             </SlideFrame>

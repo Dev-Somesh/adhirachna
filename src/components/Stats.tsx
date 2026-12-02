@@ -4,12 +4,13 @@ import { useInView } from './ui/motion';
 const Stats = () => {
   const { ref, isInView } = useInView();
   
-  // Define stats data
+  // Figures from the documented project record (see src/pages/PitchDeck.tsx).
+  // Update these as new projects are delivered; keep them verifiable.
   const stats = [
-    { value: '100+', label: 'Projects Completed' },
-    { value: '15+', label: 'Years Experience' },
-    { value: '50+', label: 'Expert Engineers' },
-    { value: '25+', label: 'Industry Awards' },
+    { value: '2023', label: 'Founded in Jaipur' },
+    { value: '7+', label: 'Projects Delivered' },
+    { value: '5', label: 'Sectors Served' },
+    { value: '3+', label: 'Clients & Institutions' },
   ];
 
   return (
